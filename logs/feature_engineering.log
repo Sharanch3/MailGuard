@@ -1,0 +1,5 @@
+2026-07-26 19:02:37 - feature-engineering - DEBUG - Data Loaded from C:/Users/Saran/Desktop/PMG-API/data/interim/train_processed.csv
+2026-07-26 19:02:37 - feature-engineering - DEBUG - Data Loaded from C:/Users/Saran/Desktop/PMG-API/data/interim/test_processed.csv
+2026-07-26 19:02:40 - feature-engineering - INFO - TFIDF applied and Data Transformed
+2026-07-26 19:03:10 - feature-engineering - DEBUG - Data saved to train_tfidf.csv
+2026-07-26 19:03:18 - feature-engineering - DEBUG - Data saved to test_tfidf.csv

@@ -1,0 +1,5 @@
+2026-07-26 19:03:39 - model-evaluation - DEBUG - Model Loaded form from path C:/Users/Saran/Desktop/PMG-API/artifacts/model.joblib
+2026-07-26 19:03:40 - model-evaluation - DEBUG - Loaded data from C:/Users/Saran/Desktop/PMG-API/data/processed/test_tfidf.csv
+2026-07-26 19:03:41 - model-evaluation - DEBUG - Model evaluation metrics calculated
+2026-07-26 19:03:41 - model-evaluation - INFO - Metrics saved to C:\Users\Saran\Desktop\PMG-API\reports\metrics.json
+2026-07-26 19:03:59 - model-evaluation - INFO - Model registered Successfully!

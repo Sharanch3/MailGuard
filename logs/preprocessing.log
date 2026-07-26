@@ -1,0 +1,12 @@
+2026-07-26 18:57:43 - preprocessing - DEBUG - Data Loaded properly
+2026-07-26 18:57:43 - preprocessing - DEBUG - Starting Preprocessing the Data
+2026-07-26 18:57:43 - preprocessing - DEBUG - Removed Duplicated rows.
+2026-07-26 18:57:43 - preprocessing - DEBUG - Removed nan values.
+2026-07-26 18:57:43 - preprocessing - DEBUG - Encoding successfully done.
+2026-07-26 19:01:38 - preprocessing - INFO - Text Column Transformed.
+2026-07-26 19:01:38 - preprocessing - DEBUG - Starting Preprocessing the Data
+2026-07-26 19:01:38 - preprocessing - DEBUG - Removed Duplicated rows.
+2026-07-26 19:01:38 - preprocessing - DEBUG - Removed nan values.
+2026-07-26 19:01:38 - preprocessing - DEBUG - Encoding successfully done.
+2026-07-26 19:02:34 - preprocessing - INFO - Text Column Transformed.
+2026-07-26 19:02:34 - preprocessing - INFO - Processed data saved to C:\Users\Saran\Desktop\PMG-API\data\interim

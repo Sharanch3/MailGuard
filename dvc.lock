@@ -1,0 +1,99 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 90de853faaa995299b0469194f346fad
+      size: 2097
+    params:
+      params.yaml:
+        data-ingestion.test_size: 0.2
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: 07f0904b81d916149ac3e0ed2aed3216.dir
+      size: 25213721
+      nfiles: 2
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 07f0904b81d916149ac3e0ed2aed3216.dir
+      size: 25213721
+      nfiles: 2
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: c9669d5971f6c165e58f1f9693d34b3e
+      size: 3137
+    outs:
+    - path: data/interim
+      hash: md5
+      md5: e4ee503f580c709bfc9ece9c628eb25d.dir
+      size: 14835258
+      nfiles: 2
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/interim
+      hash: md5
+      md5: e4ee503f580c709bfc9ece9c628eb25d.dir
+      size: 14835258
+      nfiles: 2
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: f169e03127c5d8feb8275b0d84cc7438
+      size: 3752
+    params:
+      params.yaml:
+        feature-engineering.max_features: 2000
+    outs:
+    - path: artifacts/vectorizer.joblib
+      hash: md5
+      md5: 83e95632294cdf871937e76cb105b368
+      size: 25473
+    - path: data/processed
+      hash: md5
+      md5: 002f61bc0f8761a2246390ed75fa78d3.dir
+      size: 532150079
+      nfiles: 2
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 002f61bc0f8761a2246390ed75fa78d3.dir
+      size: 532150079
+      nfiles: 2
+    - path: src/model_building.py
+      hash: md5
+      md5: b2f546413db852517aa818c310379937
+      size: 3090
+    params:
+      params.yaml:
+        model-building.penalty: l2
+        model-building.random_state: 42
+        model-building.solver: liblinear
+    outs:
+    - path: artifacts/model.joblib
+      hash: md5
+      md5: 9b2e9bf9fd616e42ec8a7aed9d421b5b
+      size: 16859
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: artifacts/model.joblib
+      hash: md5
+      md5: 9b2e9bf9fd616e42ec8a7aed9d421b5b
+      size: 16859
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: 8d143fae650240628e469c65c42c371d
+      size: 4830
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: bc2f4fdfe9ecb9dcf65aaad349153f16
+      size: 85
