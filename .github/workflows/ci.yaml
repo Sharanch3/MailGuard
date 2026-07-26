@@ -1,0 +1,36 @@
+name: CI Workflow
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  dvc_pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: code checkout
+        uses: actions/checkout@v4
+
+      - name: setup python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: install uv
+        uses: astral-sh/setup-uv@v8.1.0
+
+      - name: intall project
+        run: uv sync --locked --all-extras --dev
+
+      - name: run dvc pipeline
+        env:
+          DAGSHUB_PAT: ${{secrets.DAGSHUB_PAT}}
+        run: uv run dvc repro
