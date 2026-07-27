@@ -1,17 +1,11 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-
-
 from utils import ROOT_DIR, load_params, setup_logger
-
-
 
 logger = setup_logger(
     name="ingestion", file_name=(ROOT_DIR / "logs" / "ingestion.log").as_posix()
 )
-
-
 
 
 def load_data(data_url: str) -> pd.DataFrame:
@@ -23,8 +17,6 @@ def load_data(data_url: str) -> pd.DataFrame:
         )
 
         logger.debug("Data Loaded from %s", data_url)
-
-
 
         return df
 
@@ -39,9 +31,7 @@ def load_data(data_url: str) -> pd.DataFrame:
         raise
 
 
-
 def save_data(train_data: pd.DataFrame, test_data: pd.DataFrame) -> None:
-
     """Save the raw train and test dataset"""
 
     try:
