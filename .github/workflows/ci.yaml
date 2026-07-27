@@ -33,7 +33,9 @@ jobs:
       - name: run linting test
         run: uv run ruff check .
 
-      - name: run load_model_from_mr test
+      - name: run all tests
         env:
           DAGSHUB_PAT: ${{secrets.DAGSHUB_PAT}}
         run: uv run pytest ./tests -v
+
+
