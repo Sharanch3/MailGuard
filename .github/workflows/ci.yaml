@@ -39,18 +39,16 @@ jobs:
         run: uv run pytest ./tests -v
 
       - name: docker login
-        if: success()
         uses: docker/login-action@v4.5.1
         with:
-          DOCKER_HUB_USERNAME: ${{secrets.DOCKER_HUB_USERNAME}}
-          DOCKER_HUB_ACCESS_TOKEN: ${{secrets.DOCKER_HUB_ACCESS_TOKEN}}
+          username: ${{secrets.DOCKER_HUB_USERNAME}}
+          password: ${{secrets.DOCKER_HUB_ACCESS_TOKEN}}
 
       - name: build docker image
-        if: success()
-        run: uv run docker build -t ${{secrets.DOCKER_HUB_USERNAME}}/pmg:latest .
+        run: docker build -t ${{secrets.DOCKER_HUB_USERNAME}}/pmg:latest .
 
       - name: push docker image to dockehub
         if: success()
-        run: uv run docker push ${{secrets.DOCKER_HUB_USERNAME}}/pmg:latest
+        run: docker push ${{secrets.DOCKER_HUB_USERNAME}}/pmg:latest
 
 
