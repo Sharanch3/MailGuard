@@ -61,10 +61,9 @@ jobs:
         run: |
           docker push 707578706440.dkr.ecr.us-east-1.amazonaws.com/sharanch/mailguard:latest
 
-      - name: upload compose.yaml and .env to s3
+      - name: upload compose.yaml to s3
         run: |
           aws s3 cp compose.yaml s3://mailguard-compose-bucket/deployment/compose.yaml
-          aws s3 cp .env s3://mailguard-compose-bucket/deployment/.env
 
 
       - name: deploy to ec2 instance
@@ -83,8 +82,8 @@ jobs:
             cd ~/mailguard
 
             aws s3 cp s3://mailguard-compose-bucket/deployment/compose.yaml .
-            aws s3 cp s3://mailguard-compose-bucket/deployment/.env .
 
+            export DAGSHUB_PAT='${{ secrets.DAGSHUB_PAT }}'
             docker compose -f compose.yaml pull
             docker compose -f compose.yaml down
             docker compose -f compose.yaml up -d --remove-orphans
