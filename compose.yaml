@@ -1,0 +1,17 @@
+name: Production MailGuard-API
+
+services:
+  mailguard:
+    image: 707578706440.dkr.ecr.us-east-1.amazonaws.com/sharanch/mailguard:latest
+    container_name: mailguard
+    env_file:
+      - .env
+
+    ports:
+      - "8000:8000"
+    volumes:
+      - type: bind
+        source: ./audit/
+        target: /pmg-api/audit/
+
+

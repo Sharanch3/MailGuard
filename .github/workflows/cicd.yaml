@@ -1,0 +1,100 @@
+name: CICD Workflow
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  cicd:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: code checkout
+        uses: actions/checkout@v4
+
+      - name: setup python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: install uv
+        uses: astral-sh/setup-uv@v8.1.0
+
+      - name: intall project
+        run: uv sync --locked --all-extras --dev
+
+      - name: run linting test
+        run: uv run ruff check .
+
+      - name: run all tests
+        env:
+          DAGSHUB_PAT: ${{ secrets.DAGSHUB_PAT }}
+        run: uv run pytest ./tests -v
+
+      - name: configure aws credentials
+        uses: aws-actions/configure-aws-credentials@v6.2.3
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: login to ecr
+        run: |
+          aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 707578706440.dkr.ecr.us-east-1.amazonaws.com
+
+
+      - name: build docker image
+        run: docker build -t sharanch/mailguard .
+
+      - name: tag docker image
+        run: |
+          docker tag sharanch/mailguard:latest 707578706440.dkr.ecr.us-east-1.amazonaws.com/sharanch/mailguard:latest
+
+      - name: push docker image to aws ecr
+        run: |
+          docker push 707578706440.dkr.ecr.us-east-1.amazonaws.com/sharanch/mailguard:latest
+
+      - name: upload compose.yaml and .env to s3
+        run: |
+          aws s3 cp compose.yaml s3://mailguard-compose-bucket/deployment/compose.yaml
+          aws s3 cp .env s3://mailguard-compose-bucket/deployment/.env
+
+
+      - name: deploy to ec2 instance
+        uses: appleboy/ssh-action@v1.2.5
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY}}
+          script: |
+            aws configure set aws_access_key_id ${{ secrets.AWS_ACCESS_KEY_ID }}
+            aws configure set aws_secret_access_key ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+            aws configure set default.region us-east-1
+            aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 707578706440.dkr.ecr.us-east-1.amazonaws.com
+
+            mkdir -p ~/mailguard
+            cd ~/mailguard
+
+            aws s3 cp s3://mailguard-compose-bucket/deployment/compose.yaml .
+            aws s3 cp s3://mailguard-compose-bucket/deployment/.env .
+
+            docker compose -f compose.yaml pull
+            docker compose -f compose.yaml down
+            docker compose -f compose.yaml up -d --remove-orphans
+
+            docker image prune -af
+
+
+
+
+
+
+
+
