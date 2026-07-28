@@ -12,6 +12,6 @@ services:
     volumes:
       - type: bind
         source: ./audit/
-        target: /mailguard/audit/
+        target: //audit/
 
 

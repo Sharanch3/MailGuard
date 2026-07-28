@@ -63,7 +63,7 @@ jobs:
 
       - name: upload compose.yaml to s3
         run: |
-          aws s3 cp compose.yaml s3://mailguard-compose-bucket/deployment/compose.yaml
+          aws s3 cp compose.yaml s3://mailguard-compose-bucket/compose.yaml
 
 
       - name: deploy to ec2 instance
@@ -81,7 +81,7 @@ jobs:
             mkdir -p ~/mailguard
             cd ~/mailguard
 
-            aws s3 cp s3://mailguard-compose-bucket/deployment/compose.yaml .
+            aws s3 cp s3://mailguard-compose-bucket/compose.yaml .
 
             export DAGSHUB_PAT='${{ secrets.DAGSHUB_PAT }}'
             docker compose -f compose.yaml pull
